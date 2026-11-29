@@ -1,0 +1,32 @@
+#include <stdio.h>
+#include<stdlib.h>
+#include<string.h>
+
+void reverseDisplay(char *str){
+    int iLength = 0;
+    int iCnt =0;
+
+    iLength = strlen(str);
+    str = str + (iLength-1);
+
+    while(iLength!= 0){
+
+        printf("%s\n", str);
+        str -- ;
+        iLength --;
+        
+    }
+
+
+}
+
+int main(){
+    char Arr[50] = {'\0'};
+
+    printf("Enter string : \n"); 
+    scanf("%[^'\n']s", Arr);
+
+    reverseDisplay(Arr) ;
+
+    return EXIT_SUCCESS;
+}
