@@ -1,0 +1,24 @@
+//how to travel collections 
+
+import java.util.*;
+
+class program410{
+    public static void main(String A[]){
+        //for string
+        ArrayList <String> aobj = new ArrayList<String>(10); //defines size
+
+        aobj.add("PPA");
+        aobj.add("LB");
+        aobj.add("Python");
+
+        aobj.add("LSB");
+        aobj.add("Angular");
+
+        System.out.println(aobj);
+        System.out.println(aobj.size()); 
+        System.out.println(aobj.contains("LSB")); 
+        System.out.println(aobj.get(2));
+        aobj.remove(2);
+        System.out.println(aobj);
+    }
+}
