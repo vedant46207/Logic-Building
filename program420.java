@@ -1,0 +1,45 @@
+import java.util.*; 
+//java.util.Linedlist;
+
+class Student {
+    public int Rno;
+    public String Name;
+    public float Marks;
+    public String City;
+
+    @Override
+    public String toString() {
+        return Rno + " | " + Name + " | " + Marks + " | " + City;
+    }
+
+    public Student(int A, String B, float C, String D) { // parameterized constructor
+        this.Rno = A;
+        this.Name = B;
+        this.Marks = C;
+        this.City = D;
+    }
+}
+
+class program420{
+    public static void main(String A[]) {
+
+        LinkedList <Student> lobj = new LinkedList<Student>();
+
+        Student sobj1 = new Student(11, "Amit", 89.78f, "Pune");
+        Student sobj2 = new Student(12, "Pooja", 78.78f, "Mumbai");
+        Student sobj3 = new Student(13, "Rahul", 80.78f, "Satara");
+        Student sobj4 = new Student(14, "Kalpana", 90.79f, "Pune");
+
+        lobj.addLast(sobj1);
+        lobj.addLast(sobj2);
+        lobj.addLast(sobj3);
+        lobj.addLast(sobj4); 
+        //linked list is now ready 
+        System.out.println(lobj);
+
+/*
+▲ LB main › java program420.java
+[11 | Amit | 89.78 | Pune, 12 | Pooja | 78.78 | Mumbai, 13 | Rahul | 80.78 | Satara, 14 | Kalpana | 90.79 | Pune]
+*/
+    }
+}
