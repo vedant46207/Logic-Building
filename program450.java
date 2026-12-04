@@ -12,7 +12,7 @@ class program450{
         hobj.put(13, "Rohit");
         hobj.put(14, "Pooja");
         hobj.put(11, "Amit");
-        hobj.put(12, "Sagar"); 
+        hobj.put(12, "Sagar");
 
         for(Map.Entry<Integer, String>eobj : hobj.entrySet()){
             System.out.println("Key : "+ eobj.getKey()+" Value : " + eobj.getValue());
