@@ -9,7 +9,6 @@ long int Factorial(int iNo){
     if(iCnt <= iNo){
 
         iMul = iMul * iCnt ;
-
         iCnt ++;
         Factorial(iNo);
 
