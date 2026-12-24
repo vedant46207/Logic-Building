@@ -86,7 +86,11 @@ class SinglyLL
     }
     public void InsertAtPos(int iNo, int iPos)
     {
-        
+        node newn = null;
+        node temp = null ;
+
+        newn = new node(iNo);
+
     }
     
     public void DeleteFirst()

@@ -29,8 +29,6 @@ class SinglyCL
             iCount = 0;
         }
 
-        SinglyCL(const SinglyCL&) = delete;
-        SinglyCL& operator=(const SinglyCL&) = delete;
 
         void InsertFirst(int iNo)
         {
