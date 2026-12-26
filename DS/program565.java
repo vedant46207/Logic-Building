@@ -1,33 +1,30 @@
-
 class node
 {
     public int data;
     public node next;
 
-    public node(int no)
+    public node (int iNo)
     {
-        this.data = no;
-        this.next = null;
+        this .next = null;
+        this .data = iNo;
     }
-
 }
 
-class SinglyLL
+class SinglyLL 
 {
-    public node first;
-    public int iCount;
+    private  node first;
+    private int iCount ;
 
-    public SinglyLL()
+    SinglyLL ()
     {
-        System.out.println("Object created successfully ");
-
         this.first = null;
         this.iCount = 0;
-        
     }
+
     public void Display()
     {
         node temp = null;
+
         temp = first;
 
         while(temp != null)
@@ -37,10 +34,12 @@ class SinglyLL
         }
         System.out.println("NULL");
     }
+
     public int Count()
     {
-        return this.iCount;
+        return iCount ;
     }
+
     public void InsertFirst(int iNo)
     {
         node newn = null;
@@ -59,10 +58,11 @@ class SinglyLL
 
         iCount ++;
     }
+
     public void InsertLast(int iNo)
     {
-        node newn = null;
         node temp = null;
+        node newn = null;
 
         newn = new node(iNo);
 
@@ -72,10 +72,11 @@ class SinglyLL
         }
         else 
         {
-            temp = first;
+            temp =first;
 
-            while(temp.next!= null)
+            while(temp.next != null)
             {
+
                 temp = temp.next;
 
             }
@@ -86,52 +87,159 @@ class SinglyLL
     }
     public void InsertAtPos(int iNo, int iPos)
     {
+        int iCnt =0;
+        node temp = null;
+
         node newn = null;
-        node temp = null ;
 
-        newn = new node(iNo);
+        if(iPos <= 0 || iPos > iCount +1)
+        {
+            return;
+        }
 
+        if(iPos == 1)
+        {
+            InsertFirst(iNo);
+        }
+        else if(iPos == iCount +1)
+        {
+            InsertLast(iNo);
+        }
+        else 
+        {
+            temp = first;
+
+            newn = new node(iNo);
+
+            for(iCnt =1; iCnt < iPos -1 ; iCnt ++)
+            {
+                temp = temp.next;
+            }
+            newn.next = temp.next;
+            temp.next = newn;
+
+            iCount ++;
+        }
     }
-    
+
     public void DeleteFirst()
     {
 
+        if(first == null)
+        {
+            return;
+        }
+        else if(first.next == null)
+        {
+            first = null;
+            System.gc();
+        }
+        else 
+        {
+            first = first.next;
+            System.gc();
+        }
+
+
+        iCount --;
     }
+
     public void DeleteLast()
     {
+        node temp = null;
+
+        if(first == null)
+        {
+            return;
+
+        }
+        else if(first.next == null)
+        {
+            first = null;
+            System.gc();
+
+            iCount --;
+        }
+
+        else 
+        {   
+            temp =first;
+
+            while(temp.next.next != null)
+            {
+                temp = temp.next;
+
+            }
+
+            temp.next = null;
+
+            System.gc();
+
+        }
 
     }
 
     public void DeleteAtPos(int iPos)
     {
+        node temp = null;
+        int iCnt =0;
 
+        if(iPos <= 0 || iPos > iCount )
+        {
+            return;
+        }
+        if(iPos == 1)
+        {
+            DeleteFirst();
+        }
+        else if(iPos == iCount){
+            DeleteLast();
+        }
+        else 
+        {
+            temp = first;
+
+            for(iCnt =1 ; iCnt < iPos -1 ; iCnt ++)
+            {
+                temp = temp.next;
+
+            }
+            temp.next = temp.next.next;
+
+            System.gc();
+
+            iCount --;
+        }
     }
 }
 class program565
 {
-    public static void main(String a[])
+    public static void main(String A[])
     {
-        int iRet =0;
+        SinglyLL sobj = new SinglyLL();
 
-        SinglyLL obj = new SinglyLL();
+        sobj.InsertFirst(51);
+        sobj.InsertFirst(21);
+        sobj.InsertFirst(11);
 
-        obj.InsertFirst(51);
-        obj.InsertFirst(21);
-        obj.InsertFirst(11);
-
-        obj.Display();
-        iRet = obj.Count();
-        System.out.println("number of nodes are : "+ iRet);
+        sobj.Display();
 
 
-        obj.InsertLast(101);
-        obj.InsertLast(111);
-        obj.InsertLast(121);
+        sobj.InsertLast(101);
+        sobj.InsertLast(111);
+        sobj.InsertLast(121);
 
-        obj.Display();
-        iRet = obj.Count();
-        System.out.println("number of nodes are : "+ iRet);
+        sobj.Display();
+
+        sobj.DeleteFirst();
+        sobj.Display();
+
+        sobj.DeleteLast();
+        sobj.Display();
+
+        sobj.InsertAtPos(105, 3);
+        sobj.Display();
+        sobj.DeleteAtPos(3);
+        sobj.Display();
     }
-} 
-    
-
+}
