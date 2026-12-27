@@ -1,0 +1,1 @@
+C.txt 30                                                                                            B.txt 20                                                                                            A.txt 10                                                                                            
